@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { Camera, MapPin } from "lucide-react";
 
 const posts = [
   { src: "/images/hero-musica.webp", alt: "Show em Belém" },
@@ -13,23 +13,35 @@ const posts = [
 export function InstagramHighlight() {
   return (
     <section className="instagram-highlight">
+      <div className="instagram-decoration" aria-hidden="true">
+        <span>✦</span>
+        <span>♪</span>
+        <span>🪩</span>
+        <span>✦</span>
+      </div>
       <div className="instagram-copy">
+        <p>
+          <Camera /> SIGA A GENTE
+        </p>
         <h2>Hoje Belém no Instagram</h2>
         <span>
-          Destaques da programação semanal e novidades em @hojebelem.
+          Quer saber o que fazer na cidade? Acompanhe no @hojebelem os
+          destaques da semana, os melhores rolês, eventos e novidades que estão
+          movimentando Belém.
         </span>
         <a
           href="https://www.instagram.com/hojebelem/"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Seguir @hojebelem <b>→</b>
+          Seguir no Instagram <b>→</b>
         </a>
       </div>
-      <div
-        className="instagram-visual"
-        aria-label="Prévia do perfil da Hoje Belém no Instagram"
-      >
+      <div className="instagram-visual" aria-hidden="true">
+        <div className="social-float camera-float">
+          <Camera />
+        </div>
+        <div className="social-float music-float">♫</div>
         <div className="instagram-phone">
           <div className="phone-speaker" />
           <div className="instagram-profile-head">
@@ -40,9 +52,18 @@ export function InstagramHighlight() {
                 <MapPin /> Belém, Pará
               </span>
             </div>
-            <button type="button" tabIndex={-1}>
-              Seguir
-            </button>
+            <div className="instagram-profile-follow">Seguir</div>
+          </div>
+          <div className="instagram-stats">
+            <span>
+              <b>248</b> posts
+            </span>
+            <span>
+              <b>12,8 mil</b> seguidores
+            </span>
+            <span>
+              <b>Belém</b> acontece aqui
+            </span>
           </div>
           <div className="instagram-posts">
             {posts.map((post) => (
@@ -51,6 +72,15 @@ export function InstagramHighlight() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="mini-post">
+          <Image
+            src="/images/hero-musica.webp"
+            alt="Registro de música ao vivo"
+            fill
+            sizes="170px"
+          />
+          <span>É hoje ✦</span>
         </div>
       </div>
     </section>
