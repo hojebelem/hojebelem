@@ -28,7 +28,12 @@ import {
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { deleteProfileImage, saveProfileImage } from "@/lib/upload";
+import {
+  deleteEventCover,
+  deleteProfileImage,
+  saveEventCover,
+  saveProfileImage,
+} from "@/lib/upload";
 import { fromZonedTime } from "date-fns-tz";
 import { TIMEZONE } from "@/lib/events";
 import { getSession, requireAdminUser } from "@/lib/session";
@@ -501,6 +506,16 @@ export async function submitEventAction(formData: FormData) {
   if (!userExists) redirect("/login?callbackUrl=/divulgar");
   if (!category) redirect("/divulgar?erro=dados");
 
+  const attachment = formData.get("coverImageFile");
+  let uploadedCover: string | undefined;
+  if (attachment instanceof File && (attachment.name || attachment.size > 0)) {
+    try {
+      uploadedCover = await saveEventCover(attachment);
+    } catch {
+      redirect("/divulgar?erro=imagem");
+    }
+  }
+
   const slug = makeSlug(input.title);
   await prisma.event.create({
     data: {
@@ -512,7 +527,7 @@ export async function submitEventAction(formData: FormData) {
       address: values.address,
       externalPurchaseLink: values.externalPurchaseLink,
       socialLink: values.socialLink,
-      coverImageUrl: values.coverImageUrl,
+      coverImageUrl: uploadedCover ?? values.coverImageUrl,
       price: values.price,
       source: "organizador",
       isPublished: false,
@@ -522,6 +537,9 @@ export async function submitEventAction(formData: FormData) {
       createdById: session.user.id,
       categories: { create: { categoryId: category.id } },
     },
+  }).catch(async (error: unknown) => {
+    if (uploadedCover) await deleteEventCover(uploadedCover);
+    throw error;
   });
   revalidateEventPages();
   redirect("/divulgar?enviado=1");

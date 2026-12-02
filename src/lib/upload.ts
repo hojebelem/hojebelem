@@ -51,6 +51,14 @@ function detectImageExtension(bytes: Buffer): "jpg" | "png" | "webp" | null {
 }
 
 export async function saveProfileImage(file: File) {
+  return saveImage(file, "avatar");
+}
+
+export async function saveEventCover(file: File) {
+  return saveImage(file, "capa");
+}
+
+async function saveImage(file: File, prefix: "avatar" | "capa") {
   if (!allowedTypes.has(file.type))
     throw new Error("Formato inválido. Envie uma imagem JPG, PNG ou WebP.");
   if (file.size > MAX_IMAGE_SIZE)
@@ -61,7 +69,7 @@ export async function saveProfileImage(file: File) {
   if (!detectedExt)
     throw new Error("Arquivo inválido. Envie uma imagem JPG, PNG ou WebP.");
 
-  const filename = `avatar-${randomUUID()}.${detectedExt}`;
+  const filename = `${prefix}-${randomUUID()}.${detectedExt}`;
   const uploadDirectory = getUploadDirectory();
   await mkdir(uploadDirectory, { recursive: true });
   await writeFile(
@@ -72,9 +80,17 @@ export async function saveProfileImage(file: File) {
 }
 
 export async function deleteProfileImage(avatarUrl: string | null | undefined) {
-  if (!avatarUrl || !avatarUrl.startsWith(LOCAL_UPLOAD_PREFIX)) return;
-  const filename = path.basename(avatarUrl);
-  if (!filename.startsWith("avatar-")) return;
+  return deleteImage(avatarUrl, "avatar");
+}
+
+export async function deleteEventCover(coverUrl: string) {
+  return deleteImage(coverUrl, "capa");
+}
+
+async function deleteImage(url: string | null | undefined, prefix: "avatar" | "capa") {
+  if (!url || !url.startsWith(LOCAL_UPLOAD_PREFIX)) return;
+  const filename = path.basename(url);
+  if (!filename.startsWith(`${prefix}-`)) return;
 
   const uploadDirectory = getUploadDirectory();
   const resolved = path.resolve(uploadDirectory, filename);

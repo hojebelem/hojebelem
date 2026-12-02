@@ -3,7 +3,7 @@ import path from "node:path";
 import { getUploadDirectory } from "@/lib/upload";
 
 // ponytail: evita S3/R2 enquanto um volume persistente (UPLOAD_DIR) resolve o deploy único
-const AVATAR_FILENAME = /^avatar-[0-9a-f-]+\.(jpg|png|webp)$/i;
+const UPLOAD_FILENAME = /^(?:avatar|capa)-[0-9a-f-]+\.(jpg|png|webp)$/i;
 const MIME_TYPES: Record<string, string> = {
   jpg: "image/jpeg",
   png: "image/png",
@@ -15,7 +15,7 @@ export async function GET(
   context: { params: Promise<{ filename: string }> },
 ) {
   const { filename } = await context.params;
-  const match = AVATAR_FILENAME.exec(filename);
+  const match = UPLOAD_FILENAME.exec(filename);
   if (!match) return new Response("Not found", { status: 404 });
 
   const dir = getUploadDirectory();

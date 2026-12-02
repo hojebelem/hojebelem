@@ -86,6 +86,18 @@ export function SubmitEventForm({
           />
         </label>
         <label>
+          Anexar imagem de capa (opcional)
+          <input
+            type="file"
+            name="coverImageFile"
+            accept="image/jpeg,image/png,image/webp"
+            aria-describedby="cover-image-help"
+          />
+          <small id="cover-image-help">
+            JPG, PNG ou WebP, até 5 MB. O anexo tem prioridade sobre o link.
+          </small>
+        </label>
+        <label>
           Preço (deixe vazio se for gratuito)
           <input type="number" name="price" min="0" step="0.01" />
         </label>

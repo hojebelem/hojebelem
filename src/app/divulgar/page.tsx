@@ -9,6 +9,7 @@ const FORM_ERRORS: Record<string, string> = {
   dados:
     "Confira os dados: descrição com 20+ caracteres, links completos (https://) e data válida.",
   datas: "A hora final precisa ser depois do início.",
+  imagem: "Envie uma imagem JPG, PNG ou WebP de até 5 MB.",
   limite: "Muitos envios seguidos. Aguarde um pouco antes de enviar outro evento.",
 };
 

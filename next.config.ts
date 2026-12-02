@@ -11,6 +11,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   // build enxuto só no Docker (o Dockerfile liga NEXT_STANDALONE);
   // localmente o `npm start` continua normal
   output: process.env.NEXT_STANDALONE ? "standalone" : undefined,
