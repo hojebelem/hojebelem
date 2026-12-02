@@ -36,34 +36,34 @@ export default async function Home() {
       when: formatEventFullDate(e.startAt),
       status: getEventStatus(e),
     }));
+  const heroCopy = (
+    <div className="hero-copy">
+      <h1>
+        Descubra o que
+        <br />
+        acontece em <em>Belém.</em>
+      </h1>
+      <p>
+        Shows, sabores, encontros e experiências para viver a cidade do seu
+        jeito.
+      </p>
+      <SearchForm />
+      <Link className="hero-link" href="/explorar">
+        Explorar todos os eventos <ArrowUpRight />
+      </Link>
+    </div>
+  );
   return (
     <>
-      <section className={`hero${heroEvents.length ? " hero-events" : ""}`}>
-        {heroEvents.length === 0 && (
-          <>
-            <HeroSlideshow />
-            <div className="hero-overlay" />
-          </>
-        )}
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <h1>
-              Descubra o que
-              <br />
-              acontece em <em>Belém.</em>
-            </h1>
-            <p>
-              Shows, sabores, encontros e experiências para viver a cidade do
-              seu jeito.
-            </p>
-            <SearchForm />
-            <Link className="hero-link" href="/explorar">
-              Explorar todos os eventos <ArrowUpRight />
-            </Link>
-          </div>
-          {heroEvents.length > 0 && <HeroCarousel events={heroEvents} />}
-        </div>
-      </section>
+      {heroEvents.length > 0 ? (
+        <HeroCarousel events={heroEvents}>{heroCopy}</HeroCarousel>
+      ) : (
+        <section className="hero">
+          <HeroSlideshow />
+          <div className="hero-overlay" />
+          <div className="hero-inner">{heroCopy}</div>
+        </section>
+      )}
       <div className="shell">
         <section className="categories-section">
           <div className="section-heading">

@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { isOptimizableImage } from "@/lib/images";
 
 export type HeroEvent = {
@@ -21,8 +21,15 @@ const layout: Record<number, { x: number; scale: number; opacity: number }> = {
   1: { x: 46, scale: 0.8, opacity: 0.6 },
   2: { x: 78, scale: 0.64, opacity: 0.3 },
 };
+const coverSizes = "(max-width: 800px) 90vw, 460px";
 
-export function HeroCarousel({ events }: { events: HeroEvent[] }) {
+export function HeroCarousel({
+  events,
+  children,
+}: {
+  events: HeroEvent[];
+  children: ReactNode;
+}) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
@@ -40,7 +47,7 @@ export function HeroCarousel({ events }: { events: HeroEvent[] }) {
   }, [paused, count]);
 
   const current = events[active];
-  return (
+  const carousel = (
     <div
       className="coverflow"
       onMouseEnter={() => setPaused(true)}
@@ -90,7 +97,7 @@ export function HeroCarousel({ events }: { events: HeroEvent[] }) {
                 unoptimized={!isOptimizableImage(event.coverImageUrl)}
                 alt={center ? `Capa do evento ${event.title}` : ""}
                 fill
-                sizes="(max-width: 800px) 90vw, 460px"
+                sizes={coverSizes}
                 preload={i === 0}
               />
               {center && <span className="coverflow-tag">{event.status}</span>}
@@ -141,5 +148,27 @@ export function HeroCarousel({ events }: { events: HeroEvent[] }) {
         <span>{current.when}</span>
       </Link>
     </div>
+  );
+
+  return (
+    <section className="hero hero-events">
+      <div className="hero-event-background" aria-hidden="true">
+        {events.map((event, i) => (
+          <Image
+            key={event.id}
+            className={i === active ? "is-active" : undefined}
+            src={event.coverImageUrl}
+            unoptimized={!isOptimizableImage(event.coverImageUrl)}
+            alt=""
+            fill
+            sizes={coverSizes}
+          />
+        ))}
+      </div>
+      <div className="hero-inner">
+        {children}
+        {carousel}
+      </div>
+    </section>
   );
 }

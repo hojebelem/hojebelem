@@ -339,12 +339,33 @@ button {
   color: white;
   min-width: 0;
 }
-/* banner com carrossel de eventos: fundo da marca no lugar da foto */
 .hero-events {
   height: auto;
   min-height: 560px;
   padding-block: 48px;
   background: var(--deep);
+}
+.hero-event-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-event-background img {
+  object-fit: cover;
+  transform: scale(1.28);
+  filter: blur(60px) saturate(1.35);
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.hero-event-background img.is-active {
+  opacity: 1;
+}
+.hero-event-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgb(15 10 31 / 72%), rgb(15 10 31 / 62%));
 }
 .hero-events .hero-inner {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -2411,6 +2432,9 @@ button {
    param. As transições curtas de interação (hover, slides, carrossel, busca)
    continuam, como em sites como a Sympla. */
 @media (prefers-reduced-motion: reduce) {
+  .hero-event-background img {
+    transition: none;
+  }
   .hero-slide,
   .footer-confetti span {
     animation: none !important;
