@@ -26,7 +26,7 @@ export async function SignupHighlight() {
             src="/images/hero-gastronomia.webp"
             alt="Pessoas reunidas em um evento em Belém"
             fill
-            sizes="420px"
+            sizes="(max-width: 600px) calc(100vw - 84px), 264px"
           />
         </div>
       </div>

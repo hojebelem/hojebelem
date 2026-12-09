@@ -1,0 +1,428 @@
+.banner {
+  --unit: min(.75cqw, 11.72px);
+  --coral: #ff5474;
+  --lavender: #f0d9ff;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 3;
+  max-height: 600px;
+  margin-top: 32px;
+  overflow: hidden;
+  color: #fff4ff;
+  font-family: var(--agenda-sans), Arial, sans-serif;
+  background: #280729 url("/images/agenda-belem-fundo.png") center / cover no-repeat;
+}
+
+.brand,
+.intro,
+.footer {
+  position: absolute;
+  z-index: 2;
+  left: 5.7%;
+}
+
+.brand,
+.footer,
+.categories,
+.location,
+.agendaLink {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  top: 4.3%;
+  gap: calc(2.45 * var(--unit));
+}
+
+.logo {
+  position: relative;
+  font-size: calc(2.32 * var(--unit));
+  line-height: .9;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -.075em;
+}
+
+.logo::after,
+.subtitle::after,
+.agendaLink::after {
+  content: "";
+  position: absolute;
+  border-top: max(2px, calc(.24 * var(--unit))) solid var(--coral);
+  border-radius: 50%;
+}
+
+.logo::after {
+  inset: auto 0 -.62em;
+  height: .38em;
+  transform: rotate(-3deg);
+}
+
+.tagline,
+.location,
+.categories,
+.liveLabel {
+  font-weight: 700;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  border-left: 1px solid #f2dcff;
+  padding: 1em 0 1em calc(2.15 * var(--unit));
+  font-size: calc(.9 * var(--unit));
+}
+
+.intro {
+  top: 20%;
+  width: 37%;
+}
+
+.title {
+  margin: 0 0 0 -.10em;
+  font: italic 700 calc(7.95 * var(--unit)) / .78 var(--agenda-serif), Georgia, serif;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+  color: var(--lavender);
+  transform: scaleX(1.12);
+  transform-origin: left;
+}
+
+.title span {
+  color: var(--coral);
+}
+
+.subtitle {
+  position: relative;
+  width: max-content;
+  margin: .49em 0 .96em;
+  font-size: calc(3 * var(--unit));
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+.subtitle::after {
+  right: 5%;
+  bottom: -.56em;
+  width: 38%;
+  height: .35em;
+  transform: rotate(-2deg);
+}
+
+.description {
+  max-width: 18.5em;
+  margin: 0;
+  font-size: calc(1.59 * var(--unit));
+  line-height: 1.32;
+}
+
+.location {
+  gap: calc(1.3 * var(--unit));
+  margin: calc(2.9 * var(--unit)) 0 0;
+  font-size: calc(.9 * var(--unit));
+  white-space: nowrap;
+}
+
+.pin {
+  position: relative;
+  flex: none;
+  width: calc(1.45 * var(--unit));
+  height: calc(1.45 * var(--unit));
+  margin-left: calc(.25 * var(--unit));
+  border-radius: 50% 50% 50% 0;
+  background: var(--coral);
+  transform: rotate(-45deg);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: #280729;
+}
+
+.crosshair {
+  position: absolute;
+  z-index: 1;
+  inset: 2.5% auto auto 39%;
+  width: 16%;
+  height: 27%;
+  background: repeating-linear-gradient(90deg, var(--coral) 0 8px, transparent 8px 13px)
+    center 52% / 100% 1px no-repeat,
+    repeating-linear-gradient(0deg, var(--coral) 0 12px, transparent 12px 17px)
+    center / 1px 100% no-repeat;
+  opacity: .65;
+  pointer-events: none;
+}
+
+.crosshair::after {
+  content: "";
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: calc(1.8 * var(--unit));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--coral);
+  border-radius: 50%;
+}
+
+.visual {
+  position: absolute;
+  inset: 0 0 14.5% 36.5%;
+  margin: 0;
+}
+
+.liveLabel {
+  position: absolute;
+  inset: 0;
+  color: #200b2c;
+  font-size: calc(.98 * var(--unit));
+  pointer-events: none;
+}
+
+.liveLabel span,
+.liveLabel b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  transform: skew(-31deg);
+  border-radius: calc(.3 * var(--unit));
+}
+
+.liveLabel span {
+  top: 18.35%;
+  left: 45%;
+  width: 16.2%;
+  height: 6.8%;
+  background: var(--coral);
+}
+
+.liveLabel b {
+  top: 19.85%;
+  left: 59.5%;
+  width: 33%;
+  height: 6.8%;
+  background: #d994ff;
+}
+
+.liveLabel em {
+  font-style: normal;
+  transform: skew(31deg);
+}
+
+.footer {
+  right: 5.7%;
+  bottom: 5.4%;
+  justify-content: space-between;
+  gap: calc(1.5 * var(--unit));
+  border-top: 1px solid #a755ad;
+  padding-top: calc(.85 * var(--unit));
+}
+
+.categories {
+  flex-wrap: wrap;
+  gap: .6em 1.45em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(1.15 * var(--unit));
+}
+
+.categories li + li::before {
+  content: "";
+  display: inline-block;
+  width: .45em;
+  height: .45em;
+  margin: 0 1.55em .12em 0;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.agendaLink {
+  position: relative;
+  flex: none;
+  gap: .4em;
+  color: inherit;
+  font-size: calc(1.55 * var(--unit));
+  font-weight: 600;
+  padding-bottom: .35em;
+}
+
+.agendaLink::after {
+  inset: auto 0 0;
+  border-radius: 4px;
+}
+
+.agendaLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.mobileLiveLabel {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .banner {
+    --mobile-unit: min(1cqw, 3.5px);
+    aspect-ratio: auto;
+    padding: 17px max(8%, calc((100% - 350px) / 2)) 24px;
+    background: radial-gradient(ellipse at 101% 0, #9c116b, transparent 38%),
+      radial-gradient(ellipse at 3% 100%, #59045d, transparent 45%),
+      linear-gradient(145deg, #2c0753, #430666 77%, #310650);
+  }
+
+  .brand,
+  .intro,
+  .visual,
+  .footer {
+    position: relative;
+    inset: auto;
+  }
+
+  .brand {
+    gap: calc(4.2 * var(--mobile-unit));
+  }
+
+  .logo {
+    font-size: calc(5.9 * var(--mobile-unit));
+  }
+
+  .tagline {
+    padding: .7em 0 .7em calc(3.7 * var(--mobile-unit));
+    font-size: max(7px, calc(2.2 * var(--mobile-unit)));
+    letter-spacing: .17em;
+  }
+
+  .intro {
+    width: 100%;
+    margin-top: calc(8 * var(--mobile-unit));
+  }
+
+  .title {
+    margin-left: -.04em;
+    font-size: calc(15.7 * var(--mobile-unit));
+    line-height: .78;
+    transform: none;
+  }
+
+  .subtitle {
+    max-width: 100%;
+    margin: .52em 0 .98em;
+    font-size: calc(5.65 * var(--mobile-unit));
+  }
+
+  .description {
+    max-width: 19em;
+    font-size: calc(4.15 * var(--mobile-unit));
+    line-height: 1.21;
+  }
+
+  .location {
+    gap: calc(3 * var(--mobile-unit));
+    margin-top: calc(4.9 * var(--mobile-unit));
+    font-size: calc(2.9 * var(--mobile-unit));
+    letter-spacing: .16em;
+  }
+
+  .pin {
+    width: calc(4 * var(--mobile-unit));
+    height: calc(4 * var(--mobile-unit));
+  }
+
+  .crosshair {
+    inset: 0 0 auto auto;
+    width: min(38%, 210px);
+    height: min(19%, 104px);
+    background: repeating-linear-gradient(25deg, transparent 0 11px, #ff397d 12px 13px),
+      repeating-linear-gradient(113deg, transparent 0 12px, #ff397d 13px 14px);
+    clip-path: polygon(54% 0, 100% 0, 100% 57%, 78% 65%, 67% 83%, 24% 100%, 44% 65%, 48% 33%);
+    mask-image: linear-gradient(135deg, transparent 20%, #000);
+    opacity: .42;
+  }
+
+  .crosshair::after,
+  .liveLabel,
+  .agendaLink::after {
+    display: none;
+  }
+
+  .visual {
+    aspect-ratio: 2464 / 1448;
+    max-height: 180px;
+    margin: 4px -6% 10px;
+    background: url("/images/agenda-belem-mobile.png") center / contain no-repeat;
+    filter: drop-shadow(0 12px 14px rgb(17 2 34 / 40%));
+    animation: mobile-photo-float 6s ease-in-out infinite;
+  }
+
+  .mobileLiveLabel {
+    position: absolute;
+    top: 17%;
+    right: 5%;
+    display: block;
+    margin: 0;
+    padding: .62em 1.1em;
+    border-radius: .6em;
+    background: linear-gradient(100deg, #ff6a58, #ff4d71);
+    color: #240b2c;
+    font-size: calc(2.4 * var(--mobile-unit));
+    font-weight: 800;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: skewX(-12deg);
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(6 * var(--mobile-unit));
+    padding-top: calc(3.2 * var(--mobile-unit));
+    border-color: #cc219c;
+  }
+
+  .categories {
+    justify-content: space-between;
+    gap: .35em;
+    font-size: calc(2.65 * var(--mobile-unit));
+    letter-spacing: .115em;
+  }
+
+  .categories li + li::before {
+    margin-right: 1.02em;
+  }
+
+  .agendaLink {
+    justify-content: center;
+    min-height: 44px;
+    margin-inline: -1.6%;
+    padding: .55em 1em;
+    border-radius: 999px;
+    background: linear-gradient(105deg, #ff7057, #f93862 53%, #bd087f);
+    font-size: calc(5.1 * var(--mobile-unit));
+    font-weight: 700;
+  }
+}
+
+@keyframes mobile-photo-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .visual {
+    animation: none;
+  }
+}

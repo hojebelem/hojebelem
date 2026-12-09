@@ -10,6 +10,7 @@ import { HeroCarousel } from "@/components/hero-carousel";
 import { InstagramHighlight } from "@/components/instagram-highlight";
 import { SignupHighlight } from "@/components/signup-highlight";
 import { GoogleAdSlot } from "@/components/google-ads";
+import { HomeAgendaBanner } from "@/components/home-agenda-banner";
 
 export default async function Home() {
   const [events, featured, categories] = await Promise.all([
@@ -81,6 +82,9 @@ export default async function Home() {
             events={today}
           />
         )}
+      </div>
+      <HomeAgendaBanner />
+      <div className="shell">
         {tomorrow.length > 0 && (
           <EventSection
             title="Amanhã"
