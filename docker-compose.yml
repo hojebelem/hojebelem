@@ -32,7 +32,7 @@ services:
       # usuário restrito do coletor (crie com collector/db-role.sql)
       DATABASE_URL: ${COLLECTOR_DATABASE_URL:-postgresql://hojebelem_collector:collector_local@postgres:5432/hojebelem}
       SYMPLA_BASE_URL: https://www.sympla.com.br/eventos/belem-pa
-      COLLECTOR_MAX_PAGES: 5
+      COLLECTOR_MAX_PAGES: ${COLLECTOR_MAX_PAGES:-20}
       COLLECTOR_MAX_DAYS_AHEAD: 120
       COLLECTOR_AUTO_PUBLISH: "false"
       # coleta automática a cada 6 horas; 0 = roda uma vez e sai

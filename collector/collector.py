@@ -19,7 +19,7 @@ from .classifier import classify_event
 from .db_upsert import load_category_map, record_collector_run, upsert_event
 from .sources import SOURCES
 
-MAX_PAGES = int(os.environ.get("COLLECTOR_MAX_PAGES", "5"))
+MAX_PAGES = int(os.environ.get("COLLECTOR_MAX_PAGES", "20"))
 MAX_DAYS_AHEAD = int(os.environ.get("COLLECTOR_MAX_DAYS_AHEAD", "120"))
 AUTO_PUBLISH = os.environ.get("COLLECTOR_AUTO_PUBLISH", "false").lower() == "true"
 

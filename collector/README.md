@@ -51,7 +51,7 @@ eventos novos do coletor aparecem em até 5 minutos.
 |---|---|---|
 | `DATABASE_URL` | (obrigatória) | Conexão PostgreSQL — **nunca colocar no código** |
 | `SYMPLA_BASE_URL` | eventos/belem-pa | URL de listagem |
-| `COLLECTOR_MAX_PAGES` | 5 | Máximo de páginas por coleta |
+| `COLLECTOR_MAX_PAGES` | 20 | Máximo de páginas por coleta. No Docker Compose, pode ser definido no `.env`. |
 | `COLLECTOR_MAX_DAYS_AHEAD` | 120 | Coleta eventos até N dias no futuro |
 | `COLLECTOR_INTERVAL_HOURS` | 0 | Maior que 0: fica rodando e coleta a cada N horas (o compose usa 6) |
 | `COLLECTOR_AUTO_PUBLISH` | false | Publicar sem revisão do admin (por padrão entram como pendentes em `/admin/eventos`) |

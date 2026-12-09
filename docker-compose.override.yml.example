@@ -38,7 +38,7 @@ services:
       dockerfile: collector/Dockerfile.collector
     environment:
       DATABASE_URL: ${DATABASE_URL}
-      COLLECTOR_MAX_PAGES: 3
+      COLLECTOR_MAX_PAGES: ${COLLECTOR_MAX_PAGES:-20}
       COLLECTOR_MAX_DAYS_AHEAD: 120
       SYMPLA_CITY_SLUG: belem
       SYMPLA_BASE_URL: https://www.sympla.com.br
